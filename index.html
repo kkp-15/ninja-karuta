@@ -23,12 +23,12 @@
 <meta name="msvalidate.01" content="EF6E7C7B123A3218DAE3B152F5B0764D" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F08A3C">
-<title>お正月のかるた読み上げアプリ｜インストール不要、札を登録すれば読み手いらず</title>
+<title>百人一首・かるたの読み上げ｜100首入り・インストール不要で読み手いらず</title>
 <meta name="description" content="インストール不要。百人一首の100首はそのまま、手持ちのかるたは読み札を登録すれば、ランダムに読み上げます。読み手がいなくても全員で取り合えます。かるたは何組でも作れます。無料・会員登録なし、データは端末内のみ。">
 <link rel="canonical" href="https://karuta.kkpwebninja.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="お正月のかるた読み上げ｜インストール不要で読み手いらず">
-<meta property="og:description" content="インストール不要。手持ちのかるたの読み札を登録すると、ランダムに読み上げます。全員が取り手に回れます。">
+<meta property="og:title" content="百人一首・かるたの読み上げ｜100首入り・インストール不要で読み手いらず">
+<meta property="og:description" content="百人一首の100首はそのまま、手持ちのかるたは読み札を登録すると、ランダムに読み上げます。全員が取り手に回れます。">
 <meta property="og:url" content="https://karuta.kkpwebninja.com/">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2">
@@ -338,6 +338,7 @@ body:not(.is-hyaku) .only-hyaku{display:none!important}
       <button class="k-btn k-btn-sub" id="btnNewSet" type="button">新しく作る</button>
     </div>
     <button class="k-btn k-btn-sub no-hyaku" id="btnUta2" type="button" style="width:100%;margin-top:10px">百人一首（100首）を出す</button>
+    <button class="k-btn k-btn-sub only-hyaku" id="btnOwn" type="button" style="width:100%;margin-top:10px">手持ちの札を登録する</button>
     <label class="f no-hyaku" for="setName">このかるたの名前</label>
     <input type="text" class="no-hyaku" id="setName" placeholder="例: 学校の宿題かるた" autocomplete="off">
     <div class="row" style="margin-top:10px">
@@ -863,6 +864,18 @@ function openUta(){
 }
 $('btnUta').onclick = openUta;
 $('btnUta2').onclick = openUta;
+
+/* 百人一首を出している間は「札を足す」を隠しているので、自分の札の登録へ戻る入口を置く（2026-12-25）。
+   まだ札のない組があればそれを使い、なければ新しい組を作る（百人一首も、登録済みの札も消さない） */
+$('btnOwn').onclick = () => {
+  stopRead();
+  let s = state.sets.find(x => !isUta(x) && !x.cards.length);
+  if (!s) { s = blankSet('かるた' + (state.sets.length + 1)); state.sets.push(s); }
+  state.activeId = s.id;
+  save(); shuffleDeck(); renderAll();
+  $('secAdd').scrollIntoView({ block: 'start' });
+  $('addT').focus({ preventScroll: true });
+};
 
 /* ===== 操作：かるたの切り替え ===== */
 $('setSel').onchange = (e) => {
