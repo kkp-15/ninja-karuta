@@ -4,6 +4,11 @@
 手持ちのかるたで遊ぶための「読み手」アプリ。札の文だけ登録すれば、
 あとはランダムに読み上げる。読み手がいなくても全員が取り手に回れる。
 
+■ 百人一首（2026-12-25）
+- 100首は最初から入っている（UTA）。組は kind:'hyakunin' だけを保存し、歌そのものは保存しない・直せない
+- 読む文は声に出す読み（逢ふ＝おう、む＝ん、助詞の は＝わ）。画面と取り札は歴史的仮名遣い
+- 歌の本文は嵯峨嵐山文華館の一覧と Wikisource、読みはマイナビニュースの一覧と照合（12/25）
+
 ■ 設計ルール
 - 単一HTML / フレームワークなし / Cloudflare Pages
 - 読み上げは Web Speech API。日本語音声は端末内蔵なので通信不要
@@ -19,7 +24,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F08A3C">
 <title>お正月のかるた読み上げアプリ｜インストール不要、札を登録すれば読み手いらず</title>
-<meta name="description" content="インストール不要。ブラウザで開いて、かるたの読み札を登録すればランダムに読み上げます。読み手がいなくても全員で取り合えます。かるたは何組でも登録でき、1枚ずつその場で直せます。無料・登録不要、データは端末内のみ。">
+<meta name="description" content="インストール不要。百人一首の100首はそのまま、手持ちのかるたは読み札を登録すれば、ランダムに読み上げます。読み手がいなくても全員で取り合えます。かるたは何組でも作れます。無料・会員登録なし、データは端末内のみ。">
 <link rel="canonical" href="https://karuta.kkpwebninja.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="お正月のかるた読み上げ｜インストール不要で読み手いらず">
@@ -38,10 +43,10 @@
   "@type": "WebApplication",
   "name": "かるた読み上げ",
   "url": "https://karuta.kkpwebninja.com/",
-  "description": "インストール不要。ブラウザで開いて手持ちのかるたの読み札を登録すると、ランダムに読み上げます。かるたは何組でも登録して切り替えられます。読み手がいなくても全員で取り合えます。登録した札は端末内にのみ保存されます。",
+  "description": "インストール不要。百人一首の100首はそのまま、手持ちのかるたは読み札を登録すると、ランダムに読み上げます。かるたは何組でも登録して切り替えられます。読み手がいなくても全員で取り合えます。登録した札は端末内にのみ保存されます。",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Web",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-12-25",
   "offers": {"@type":"Offer","price":"0","priceCurrency":"JPY"},
   "author": {"@type":"Organization","name":"web忍者の砦"}
 }
@@ -227,6 +232,25 @@ details>summary{color:var(--k-sumi);text-decoration:underline;text-decoration-co
 .kchar.k-karuta{--k-tori-s:60px;min-width:0;height:auto;padding:0;border-radius:8px;border:var(--k-bw-s) solid var(--k-sumi);color:var(--k-sumi);box-shadow:inset 0 0 0 5px #fffaf0,inset 0 0 0 7px var(--k-shu),0 3px 0 -1px #d8c6a4,0 3px 0 1px var(--k-sumi)}
 .kchar.k-karuta.k-karuta-ura{background:var(--k-shu);box-shadow:inset 0 0 0 5px var(--k-shu),inset 0 0 0 6.5px rgba(251,243,228,.75),0 3px 0 -1px #8e2a17,0 3px 0 1px var(--k-sumi)}
 .kchar.k-karuta>b.k2{font-size:20px}.kchar.k-karuta>b.k3{font-size:15px}
+/* 百人一首（2026-12-25）: 読み札は上の句→下の句→作者。取り札は本物と同じ縦書き3行 */
+.fuda.k-karuta.is-uta{display:block;min-height:176px;padding:22px 14px 14px;font-size:21px;line-height:1.7;text-align:center;letter-spacing:.02em}
+.is-uta .uta-l{display:block;text-wrap:balance}
+.is-uta .uta-l i{font-style:normal;display:inline-block;margin:0 .22em}
+.is-uta .uta-s{margin-top:2px}
+.is-uta .uta-s.wait{visibility:hidden}
+.is-uta .uta-a{display:block;margin-top:8px;font-size:14px;font-weight:700;color:var(--k-text-2);letter-spacing:0}
+.is-uta.masked .uta-a{color:transparent}
+.kchar.k-karuta.is-uta-tori{width:104px;height:138px;aspect-ratio:auto}
+.kchar.k-karuta.is-uta-tori>b{display:block;width:auto;height:5.6em;aspect-ratio:auto;border:0;border-radius:0;background:none;color:var(--k-sumi);font-size:20px;line-height:1.35;letter-spacing:.08em;writing-mode:vertical-rl;text-align:start;white-space:pre-line}
+.kchar.k-karuta.is-uta-tori>b.k-long{height:6.6em;font-size:17px}   /* 21番だけ16字 */
+.kchar.k-karuta.is-uta-tori.hidden>b{visibility:hidden}
+.play-empty .k-btn small,.btn-uta small{display:block;font-size:14px;font-weight:700;opacity:.9}
+.uta-row{display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid var(--k-line-soft);font-size:15px;line-height:1.6}
+.uta-row:last-child{border-bottom:0}
+.uta-row>span{flex:none;min-width:28px;font-size:14px;font-weight:800;color:var(--k-text-2)}
+.uta-row p{margin:0}.uta-row small{font-size:14px;color:var(--k-text-2)}
+.is-hyaku .no-hyaku{display:none!important}
+body:not(.is-hyaku) .only-hyaku{display:none!important}
 /* 2026-10-21 読みやすさ: kit の13pxの札・注記はこのサイトでは14pxに（kit 側の次の版で直すまでの上書き） */
 .k-tag,.k-upd,.k-result small,.k-install-t span,.k-teaser-asof,.k-teaser-host .mt-asof,.k-teaser-host .mt-badge,.k-seg>button small,.k-seg>label small{font-size:14px}
 /* 本の紹介（Amazonアソシエイト・2026-11-04） */
@@ -250,13 +274,13 @@ details>summary{color:var(--k-sumi);text-decoration:underline;text-decoration-co
 <header>
   <img class="d4-ninja" src="/kit/img/d4-ninja.webp" alt="" aria-hidden="true">
   <h1>かるた読み上げ</h1>
-  <p>手持ちの札を登録すれば、読み手なしで遊べます</p>
+  <p>百人一首も手持ちの札も、読み手いらず</p>
 </header>
 
 <main>
   <!-- 遊ぶ -->
   <section class="card" id="secPlay">
-    <div class="k-empty play-empty"><img class="k-empty-img" src="/img/shiba-karuta.webp?v=20261225" width="200" height="195" alt="柴犬の忍者" loading="lazy" decoding="async"><div class="k-empty-body"><p class="k-empty-t">まだ札がありません</p><p class="k-empty-d">読み札を入れると、ここで読み上げます。</p></div><button class="k-btn k-btn-main" id="btnSample" type="button">見本の札で試す</button><a class="k-btn k-btn-sub" href="#secAdd" onclick="setTimeout(function(){document.getElementById('addT').focus()},50)">札を足す</a></div>
+    <div class="k-empty play-empty"><img class="k-empty-img" src="/img/shiba-karuta.webp?v=20261225" width="200" height="195" alt="柴犬の忍者" loading="lazy" decoding="async"><div class="k-empty-body"><p class="k-empty-t">どの札で遊びますか</p><p class="k-empty-d">百人一首なら、すぐ遊べます。</p></div><button class="k-btn k-btn-main" id="btnUta" type="button">百人一首を読み上げる</button><button class="k-btn k-btn-sub" id="btnSample" type="button">見本の札で試す</button><a class="k-btn k-btn-sub" href="#secAdd" onclick="setTimeout(function(){document.getElementById('addT').focus()},50)">手持ちの札を登録する</a></div>
     <div class="play">
       <div class="count" id="count">まず札を登録してください</div>
       <div class="fuda k-karuta k-karuta-yomi" id="fuda">－</div>
@@ -302,7 +326,8 @@ details>summary{color:var(--k-sumi);text-decoration:underline;text-decoration-co
     </div>
     <p class="note" id="voiceNote"></p>
     <label class="f"><input type="checkbox" id="maskFuda"> 読み札の文字を隠す</label>
-    <label class="f"><input type="checkbox" id="twice" checked> 同じ札を2回読む</label>
+    <label class="f"><input type="checkbox" id="twice" checked> <span class="no-hyaku">同じ札を2回読む</span><span class="only-hyaku">下の句を2回読む</span></label>
+    <p class="note only-hyaku">節はつけず、ふつうの声で読みます。</p>
   </section>
 
   <!-- かるたを選ぶ -->
@@ -312,17 +337,18 @@ details>summary{color:var(--k-sumi);text-decoration:underline;text-decoration-co
       <select id="setSel" aria-label="遊ぶかるた"></select>
       <button class="k-btn k-btn-sub" id="btnNewSet" type="button">新しく作る</button>
     </div>
-    <label class="f" for="setName">このかるたの名前</label>
-    <input type="text" id="setName" placeholder="例: 学校の宿題かるた" autocomplete="off">
+    <button class="k-btn k-btn-sub no-hyaku" id="btnUta2" type="button" style="width:100%;margin-top:10px">百人一首（100首）を出す</button>
+    <label class="f no-hyaku" for="setName">このかるたの名前</label>
+    <input type="text" class="no-hyaku" id="setName" placeholder="例: 学校の宿題かるた" autocomplete="off">
     <div class="row" style="margin-top:10px">
-      <button class="k-btn k-btn-sub" id="btnCopySet" type="button">複製する</button>
+      <button class="k-btn k-btn-sub no-hyaku" id="btnCopySet" type="button">複製する</button>
       <button class="k-btn k-btn-sub" id="btnDelSet" type="button">このかるたを消す</button>
     </div>
     <p class="note">何組でも作れます。上の欄で切り替えます。</p>
   </section>
 
   <!-- 札を足す -->
-  <section class="card" id="secAdd">
+  <section class="card no-hyaku" id="secAdd">
     <h2>札を足す</h2>
     <div class="addrow">
       <input type="text" id="addT" placeholder="読み上げる文" autocomplete="off">
@@ -355,11 +381,12 @@ details>summary{color:var(--k-sumi);text-decoration:underline;text-decoration-co
 
   <!-- 一覧 -->
   <section class="card">
-    <h2>登録した札 <span id="num" style="color:var(--ink-soft);font-size:14px"></span></h2>
-    <p class="note" style="margin:0 0 8px">その場で直せます。自動で保存されます。</p>
+    <h2><span class="no-hyaku">登録した札</span><span class="only-hyaku">百人一首の一覧</span> <span id="num" style="color:var(--ink-soft);font-size:14px"></span></h2>
+    <p class="note no-hyaku" style="margin:0 0 8px">その場で直せます。自動で保存されます。</p>
     <div class="list" id="list"><div class="empty k-empty"><img class="k-empty-img" src="/img/shiba-karuta.webp?v=20261225" width="200" height="195" alt="柴犬の忍者" loading="lazy" decoding="async"><div class="k-empty-body"><p class="k-empty-t">まだ札がありません</p><p class="k-empty-d">上の「札を足す」から足してください。</p></div></div></div>
 
-    <button class="k-btn k-btn-sub" id="btnCopyAll" type="button"
+    <p class="note only-hyaku">歌の本文は<a href="https://www.samac.jp/search/poems_list.php" target="_blank" rel="noopener">嵯峨嵐山文華館の一覧</a>などで確かめました（2026年12月25日）。お持ちの札と、漢字やかなの書き方がちがうことがあります。</p>
+    <button class="k-btn k-btn-sub no-hyaku" id="btnCopyAll" type="button"
             style="width:100%;margin-top:10px">この札を書き出す（別の端末に移す）</button>
     <p class="note" id="copyNote"></p>
 
@@ -392,7 +419,7 @@ details>summary{color:var(--k-sumi);text-decoration:underline;text-decoration-co
 </main>
 
 <footer>
-  <div class="kkp-upd" style="font-size:.75rem;color:#6f6556">最終更新：<time datetime="2026-11-29">2026年11月29日</time></div>
+  <div class="kkp-upd" style="font-size:.75rem;color:#6f6556">最終更新：<time datetime="2026-12-25">2026年12月25日</time></div>
   <p>札はこの端末の中だけに保存し、外には送りません。</p>
 </footer>
 <script>
@@ -410,7 +437,115 @@ let revealed = false; // 取り札の文字を見せているか
 function newId(){ return 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 function blankSet(name){ return { id: newId(), name: name || '', cards: [] }; }
 function active(){ return state.sets.find(s => s.id === state.activeId) || state.sets[0]; }
-function cards(){ const a = active(); return a ? a.cards : []; }
+function isUta(s){ return !!s && s.kind === 'hyakunin'; }
+function cardsOf(s){ return !s ? [] : isUta(s) ? UTA : s.cards; }
+function cards(){ return cardsOf(active()); }
+
+/* ===== 百人一首（歌番号順） =====
+   上の句|下の句|上の句の読み|下の句の読み|取り札のかな|作者 */
+const UTA = `秋の田の かりほの庵の 苫をあらみ|わが衣手は 露にぬれつつ|あきのたの、かりほのいおの、とまをあらみ|わがころもでわ、つゆにぬれつつ|わがころもではつゆにぬれつつ|天智天皇
+春すぎて 夏来にけらし 白妙の|衣ほすてふ 天の香具山|はるすぎて、なつきにけらし、しろたえの|ころもほすちょう、あまのかぐやま|ころもほすてふあまのかぐやま|持統天皇
+あしびきの 山鳥の尾の しだり尾の|ながながし夜を ひとりかも寝む|あしびきの、やまどりのおの、しだりおの|ながながしよを、ひとりかもねん|ながながしよをひとりかもねむ|柿本人麻呂
+田子の浦に うち出でて見れば 白妙の|富士の高嶺に 雪はふりつつ|たごのうらに、うちいでてみれば、しろたえの|ふじのたかねに、ゆきわふりつつ|ふじのたかねにゆきはふりつつ|山部赤人
+奥山に もみぢ踏み分け 鳴く鹿の|声聞く時ぞ 秋は悲しき|おくやまに、もみじふみわけ、なくしかの|こえきくときぞ、あきわかなしき|こゑきくときぞあきはかなしき|猿丸大夫
+かささぎの 渡せる橋に おく霜の|白きを見れば 夜ぞふけにける|かささぎの、わたせるはしに、おくしもの|しろきをみれば、よぞふけにける|しろきをみればよぞふけにける|中納言家持
+天の原 ふりさけ見れば 春日なる|三笠の山に 出でし月かも|あまのはら、ふりさけみれば、かすがなる|みかさのやまに、いでしつきかも|みかさのやまにいでしつきかも|安倍仲麿
+わが庵は 都のたつみ しかぞすむ|世をうぢ山と 人はいふなり|わがいおわ、みやこのたつみ、しかぞすむ|よをうじやまと、ひとわゆうなり|よをうぢやまとひとはいふなり|喜撰法師
+花の色は うつりにけりな いたづらに|わが身世にふる ながめせしまに|はなのいろわ、うつりにけりな、いたずらに|わがみよにふる、ながめせしまに|わがみよにふるながめせしまに|小野小町
+これやこの 行くも帰るも 別れては|知るも知らぬも あふ坂の関|これやこの、ゆくもかえるも、わかれてわ|しるもしらぬも、おうさかのせき|しるもしらぬもあふさかのせき|蝉丸
+わたの原 八十島かけて 漕ぎ出でぬと|人には告げよ あまのつり舟|わたのはら、やそしまかけて、こぎいでぬと|ひとにわつげよ、あまのつりぶね|ひとにはつげよあまのつりぶね|参議篁
+天つ風 雲のかよひ路 吹きとぢよ|をとめの姿 しばしとどめむ|あまつかぜ、くものかよいじ、ふきとじよ|おとめのすがた、しばしとどめん|をとめのすがたしばしとどめむ|僧正遍昭
+つくばねの 峰より落つる みなの川|こひぞつもりて 淵となりぬる|つくばねの、みねよりおつる、みなのがわ|こいぞつもりて、ふちとなりぬる|こひぞつもりてふちとなりぬる|陽成院
+陸奥の しのぶもぢずり 誰ゆゑに|乱れそめにし われならなくに|みちのくの、しのぶもじずり、たれゆえに|みだれそめにし、われならなくに|みだれそめにしわれならなくに|河原左大臣
+君がため 春の野に出でて 若菜つむ|わが衣手に 雪はふりつつ|きみがため、はるののにいでて、わかなつむ|わがころもでに、ゆきわふりつつ|わがころもでにゆきはふりつつ|光孝天皇
+立ち別れ いなばの山の 峰に生ふる|まつとし聞かば 今帰り来む|たちわかれ、いなばのやまの、みねにおうる|まつとしきかば、いまかえりこん|まつとしきかばいまかへりこむ|中納言行平
+ちはやぶる 神代もきかず 竜田川|からくれなゐに 水くくるとは|ちはやぶる、かみよもきかず、たつたがわ|からくれないに、みずくくるとわ|からくれなゐにみづくくるとは|在原業平朝臣
+住の江の 岸による波 よるさへや|夢の通ひ路 人めよくらむ|すみのえの、きしによるなみ、よるさえや|ゆめのかよいじ、ひとめよくらん|ゆめのかよひぢひとめよくらむ|藤原敏行朝臣
+難波潟 みじかき葦の ふしの間も|あはでこの世を 過ぐしてよとや|なにわがた、みじかきあしの、ふしのまも|あわでこのよを、すぐしてよとや|あはでこのよをすぐしてよとや|伊勢
+わびぬれば 今はた同じ 難波なる|みをつくしても あはむとぞ思ふ|わびぬれば、いまはたおなじ、なにわなる|みをつくしても、あわんとぞおもう|みをつくしてもあはむとぞおもふ|元良親王
+今こむと 言ひしばかりに 長月の|有明の月を 待ちいでつるかな|いまこんと、いいしばかりに、ながつきの|ありあけのつきを、まちいでつるかな|ありあけのつきをまちいでつるかな|素性法師
+吹くからに 秋の草木の しをるれば|むべ山風を 嵐といふらむ|ふくからに、あきのくさきの、しおるれば|むべやまかぜを、あらしとゆうらん|むべやまかぜをあらしといふらむ|文屋康秀
+月みれば 千々に物こそ 悲しけれ|我が身ひとつの 秋にはあらねど|つきみれば、ちじにものこそ、かなしけれ|わがみひとつの、あきにわあらねど|わがみひとつのあきにはあらねど|大江千里
+このたびは ぬさもとりあへず 手向山|紅葉のにしき 神のまにまに|このたびわ、ぬさもとりあえず、たむけやま|もみじのにしき、かみのまにまに|もみぢのにしきかみのまにまに|菅家
+名にしおはば 逢坂山の さねかづら|人に知られで くるよしもがな|なにしおわば、おうさかやまの、さねかずら|ひとにしられで、くるよしもがな|ひとにしられでくるよしもがな|三条右大臣
+小倉山 峰のもみぢ葉 心あらば|今ひとたびの みゆき待たなむ|おぐらやま、みねのもみじば、こころあらば|いまひとたびの、みゆきまたなん|いまひとたびのみゆきまたなむ|貞信公
+みかの原 わきて流るる いづみ川|いつみきとてか 恋しかるらむ|みかのはら、わきてながるる、いずみがわ|いつみきとてか、こいしかるらん|いつみきとてかこひしかるらむ|中納言兼輔
+山里は 冬ぞさびしさ まさりける|人めも草も かれぬと思へば|やまざとわ、ふゆぞさびしさ、まさりける|ひとめもくさも、かれぬとおもえば|ひとめもくさもかれぬとおもへば|源宗于朝臣
+心あてに 折らばや折らむ 初霜の|おきまどはせる 白菊の花|こころあてに、おらばやおらん、はつしもの|おきまどわせる、しらぎくのはな|おきまどはせるしらぎくのはな|凡河内躬恒
+ありあけの つれなく見えし 別れより|暁ばかり 憂きものはなし|ありあけの、つれなくみえし、わかれより|あかつきばかり、うきものわなし|あかつきばかりうきものはなし|壬生忠岑
+朝ぼらけ ありあけの月と 見るまでに|吉野の里に 降れる白雪|あさぼらけ、ありあけのつきと、みるまでに|よしののさとに、ふれるしらゆき|よしののさとにふれるしらゆき|坂上是則
+山川に 風のかけたる しがらみは|流れもあへぬ 紅葉なりけり|やまがわに、かぜのかけたる、しがらみわ|ながれもあえぬ、もみじなりけり|ながれもあへぬもみぢなりけり|春道列樹
+ひさかたの 光のどけき 春の日に|しづ心なく 花の散るらむ|ひさかたの、ひかりのどけき、はるのひに|しずごころなく、はなのちるらん|しづごころなくはなのちるらむ|紀友則
+誰をかも 知る人にせむ 高砂の|松も昔の 友ならなくに|たれをかも、しるひとにせん、たかさごの|まつもむかしの、ともならなくに|まつもむかしのともならなくに|藤原興風
+人はいさ 心も知らず ふるさとは|花ぞ昔の 香に匂ひける|ひとわいさ、こころもしらず、ふるさとわ|はなぞむかしの、かににおいける|はなぞむかしのかににほひける|紀貫之
+夏の夜は まだ宵ながら 明けぬるを|雲のいづこに 月やどるらむ|なつのよわ、まだよいながら、あけぬるを|くものいずこに、つきやどるらん|くものいづこにつきやどるらむ|清原深養父
+白露に 風の吹きしく 秋の野は|つらぬきとめぬ 玉ぞ散りける|しらつゆに、かぜのふきしく、あきののわ|つらぬきとめぬ、たまぞちりける|つらぬきとめぬたまぞちりける|文屋朝康
+忘らるる 身をば思はず 誓ひてし|人のいのちの 惜しくもあるかな|わすらるる、みをばおもわず、ちかいてし|ひとのいのちの、おしくもあるかな|ひとのいのちのをしくもあるかな|右近
+浅茅生の 小野の篠原 しのぶれど|あまりてなどか 人の恋しき|あさじうの、おののしのはら、しのぶれど|あまりてなどか、ひとのこいしき|あまりてなどかひとのこひしき|参議等
+しのぶれど 色に出でにけり わが恋は|物や思ふと 人の問ふまで|しのぶれど、いろにいでにけり、わがこいわ|ものやおもうと、ひとのとうまで|ものやおもふとひとのとふまで|平兼盛
+恋すてふ わが名はまだき 立ちにけり|人知れずこそ 思ひ初めしか|こいすちょう、わがなわまだき、たちにけり|ひとしれずこそ、おもいそめしか|ひとしれずこそおもひそめしか|壬生忠見
+契りきな かたみに袖を しぼりつつ|末の松山 波越さじとは|ちぎりきな、かたみにそでを、しぼりつつ|すえのまつやま、なみこさじとわ|すゑのまつやまなみこさじとは|清原元輔
+あひ見ての のちの心に くらぶれば|昔は物を 思はざりけり|あいみての、のちのこころに、くらぶれば|むかしわものを、おもわざりけり|むかしはものをおもはざりけり|権中納言敦忠
+あふことの たえてしなくは なかなかに|人をも身をも 恨みざらまし|おうことの、たえてしなくわ、なかなかに|ひとをもみをも、うらみざらまし|ひとをもみをもうらみざらまし|中納言朝忠
+あはれとも いふべき人は 思ほえで|身のいたづらに なりぬべきかな|あわれとも、ゆうべきひとわ、おもおえで|みのいたずらに、なりぬべきかな|みのいたづらになりぬべきかな|謙徳公
+由良のとを 渡る舟人 かぢを絶え|ゆくへも知らぬ 恋の道かな|ゆらのとを、わたるふなびと、かじをたえ|ゆくえもしらぬ、こいのみちかな|ゆくへもしらぬこひのみちかな|曾禰好忠
+八重むぐら しげれる宿の さびしきに|人こそ見えね 秋は来にけり|やえむぐら、しげれるやどの、さびしきに|ひとこそみえね、あきわきにけり|ひとこそみえねあきはきにけり|恵慶法師
+風をいたみ 岩うつ波の おのれのみ|くだけて物を 思ふころかな|かぜをいたみ、いわうつなみの、おのれのみ|くだけてものを、おもうころかな|くだけてものをおもふころかな|源重之
+みかきもり 衛士のたく火の 夜は燃え|昼は消えつつ 物をこそ思へ|みかきもり、えじのたくひの、よるわもえ|ひるわきえつつ、ものをこそおもえ|ひるはきえつつものをこそおもへ|大中臣能宣
+君がため 惜しからざりし 命さへ|長くもがなと 思ひけるかな|きみがため、おしからざりし、いのちさえ|ながくもがなと、おもいけるかな|ながくもがなとおもひけるかな|藤原義孝
+かくとだに えやはいぶきの さしも草|さしも知らじな もゆる思ひを|かくとだに、えやわいぶきの、さしもぐさ|さしもしらじな、もゆるおもいを|さしもしらじなもゆるおもひを|藤原実方朝臣
+明けぬれば 暮るるものとは 知りながら|なほうらめしき 朝ぼらけかな|あけぬれば、くるるものとわ、しりながら|なおうらめしき、あさぼらけかな|なほうらめしきあさぼらけかな|藤原道信朝臣
+嘆きつつ ひとり寝る夜の 明くるまは|いかに久しき ものとかは知る|なげきつつ、ひとりぬるよの、あくるまわ|いかにひさしき、ものとかわしる|いかにひさしきものとかはしる|右大将道綱母
+忘れじの 行く末までは かたければ|今日をかぎりの 命ともがな|わすれじの、ゆくすえまでわ、かたければ|きょうをかぎりの、いのちともがな|けふをかぎりのいのちともがな|儀同三司母
+滝の音は 絶えて久しく なりぬれど|名こそ流れて なほ聞こえけれ|たきのおとわ、たえてひさしく、なりぬれど|なこそながれて、なおきこえけれ|なこそながれてなほきこえけれ|大納言公任
+あらざらむ この世のほかの 思ひ出に|今ひとたびの 逢ふこともがな|あらざらん、このよのほかの、おもいでに|いまひとたびの、おうこともがな|いまひとたびのあふこともがな|和泉式部
+めぐりあひて 見しやそれとも 分かぬまに|雲がくれにし 夜半の月かな|めぐりあいて、みしやそれとも、わかぬまに|くもがくれにし、よわのつきかな|くもがくれにしよはのつきかな|紫式部
+ありま山 ゐなの笹原 風吹けば|いでそよ人を 忘れやはする|ありまやま、いなのささはら、かぜふけば|いでそよひとを、わすれやわする|いでそよひとをわすれやはする|大弐三位
+やすらはで 寝なましものを さ夜更けて|かたぶくまでの 月を見しかな|やすらわで、ねなましものを、さよふけて|かたぶくまでの、つきをみしかな|かたぶくまでのつきをみしかな|赤染衛門
+大江山 いく野の道の 遠ければ|まだふみも見ず 天の橋立|おおえやま、いくののみちの、とおければ|まだふみもみず、あまのはしだて|まだふみもみずあまのはしだて|小式部内侍
+いにしへの 奈良の都の 八重桜|けふ九重に にほひぬるかな|いにしえの、ならのみやこの、やえざくら|きょうここのえに、においぬるかな|けふここのへににほひぬるかな|伊勢大輔
+夜をこめて 鳥のそらねは はかるとも|よに逢坂の 関はゆるさじ|よをこめて、とりのそらねわ、はかるとも|よにおうさかの、せきわゆるさじ|よにあふさかのせきはゆるさじ|清少納言
+今はただ 思ひ絶えなむ とばかりを|人づてならで 言ふよしもがな|いまわただ、おもいたえなん、とばかりを|ひとずてならで、ゆうよしもがな|ひとづてならでいふよしもがな|左京大夫道雅
+朝ぼらけ 宇治の川霧 たえだえに|あらはれわたる 瀬々の網代木|あさぼらけ、うじのかわぎり、たえだえに|あらわれわたる、せぜのあじろぎ|あらはれわたるせぜのあじろぎ|権中納言定頼
+恨みわび ほさぬ袖だに あるものを|恋にくちなむ 名こそ惜しけれ|うらみわび、ほさぬそでだに、あるものを|こいにくちなん、なこそおしけれ|こひにくちなむなこそをしけれ|相模
+もろともに あはれと思へ 山桜|花よりほかに 知る人もなし|もろともに、あわれとおもえ、やまざくら|はなよりほかに、しるひともなし|はなよりほかにしるひともなし|前大僧正行尊
+春の夜の 夢ばかりなる 手枕に|かひなく立たむ 名こそ惜しけれ|はるのよの、ゆめばかりなる、たまくらに|かいなくたたん、なこそおしけれ|かひなくたたむなこそをしけれ|周防内侍
+心にも あらでうき世に ながらへば|恋しかるべき 夜半の月かな|こころにも、あらでうきよに、ながらえば|こいしかるべき、よわのつきかな|こひしかるべきよはのつきかな|三条院
+あらし吹く み室の山の もみぢ葉は|竜田の川の 錦なりけり|あらしふく、みむろのやまの、もみじばわ|たつたのかわの、にしきなりけり|たつたのかはのにしきなりけり|能因法師
+さびしさに 宿をたち出でて ながむれば|いづこも同じ 秋の夕暮れ|さびしさに、やどをたちいでて、ながむれば|いずくもおなじ、あきのゆうぐれ|いづくもおなじあきのゆふぐれ|良暹法師
+夕されば 門田の稲葉 おとづれて|葦のまろやに 秋風ぞ吹く|ゆうされば、かどたのいなば、おとずれて|あしのまろやに、あきかぜぞふく|あしのまろやにあきかぜぞふく|大納言経信
+音にきく たかしの浜の あだ波は|かけじや袖の ぬれもこそすれ|おとにきく、たかしのはまの、あだなみわ|かけじやそでの、ぬれもこそすれ|かけじやそでのぬれもこそすれ|祐子内親王家紀伊
+高砂の をのへの桜 咲きにけり|外山のかすみ 立たずもあらなむ|たかさごの、おのえのさくら、さきにけり|とやまのかすみ、たたずもあらなん|とやまのかすみたたずもあらなむ|前中納言匡房
+憂かりける 人を初瀬の 山おろしよ|はげしかれとは 祈らぬものを|うかりける、ひとをはつせの、やまおろしよ|はげしかれとわ、いのらぬものを|はげしかれとはいのらぬものを|源俊頼朝臣
+契りおきし させもが露を いのちにて|あはれ今年の 秋もいぬめり|ちぎりおきし、させもがつゆを、いのちにて|あわれことしの、あきもいぬめり|あはれことしのあきもいぬめり|藤原基俊
+わたの原 こぎ出でてみれば 久方の|雲ゐにまがふ 沖つ白波|わたのはら、こぎいでてみれば、ひさかたの|くもいにまがう、おきつしらなみ|くもゐにまがふおきつしらなみ|法性寺入道前関白太政大臣
+瀬をはやみ 岩にせかるる 滝川の|われても末に あはむとぞ思ふ|せをはやみ、いわにせかるる、たきがわの|われてもすえに、あわんとぞおもう|われてもすゑにあはむとぞおもふ|崇徳院
+淡路島 かよふ千鳥の 鳴く声に|幾夜ねざめぬ 須磨の関守|あわじしま、かようちどりの、なくこえに|いくよねざめぬ、すまのせきもり|いくよねざめぬすまのせきもり|源兼昌
+秋風に たなびく雲の たえ間より|もれ出づる月の かげのさやけさ|あきかぜに、たなびくくもの、たえまより|もれいずるつきの、かげのさやけさ|もれいづるつきのかげのさやけさ|左京大夫顕輔
+長からむ 心も知らず 黒髪の|乱れてけさは 物をこそ思へ|ながからん、こころもしらず、くろかみの|みだれてけさわ、ものをこそおもえ|みだれてけさはものをこそおもへ|待賢門院堀河
+ほととぎす 鳴きつる方を ながむれば|ただありあけの 月ぞ残れる|ほととぎす、なきつるかたを、ながむれば|ただありあけの、つきぞのこれる|ただありあけのつきぞのこれる|後徳大寺左大臣
+思ひわび さてもいのちは あるものを|憂きにたへぬは 涙なりけり|おもいわび、さてもいのちわ、あるものを|うきにたえぬわ、なみだなりけり|うきにたへぬはなみだなりけり|道因法師
+世の中よ 道こそなけれ 思ひ入る|山の奥にも 鹿ぞ鳴くなる|よのなかよ、みちこそなけれ、おもいいる|やまのおくにも、しかぞなくなる|やまのおくにもしかぞなくなる|皇太后宮大夫俊成
+ながらへば またこのごろや しのばれむ|憂しと見し世ぞ 今は恋しき|ながらえば、またこのごろや、しのばれん|うしとみしよぞ、いまわこいしき|うしとみしよぞいまはこひしき|藤原清輔朝臣
+夜もすがら 物思ふころは 明けやらで|閨のひまさへ つれなかりけり|よもすがら、ものおもうころわ、あけやらで|ねやのひまさえ、つれなかりけり|ねやのひまさへつれなかりけり|俊恵法師
+嘆けとて 月やは物を 思はする|かこち顔なる わが涙かな|なげけとて、つきやわものを、おもわする|かこちがおなる、わがなみだかな|かこちがほなるわがなみだかな|西行法師
+村雨の 露もまだひぬ まきの葉に|霧立ちのぼる 秋の夕暮れ|むらさめの、つゆもまだひぬ、まきのはに|きりたちのぼる、あきのゆうぐれ|きりたちのぼるあきのゆふぐれ|寂蓮法師
+難波江の 葦のかりねの ひとよゆゑ|みをつくしてや 恋ひわたるべき|なにわえの、あしのかりねの、ひとよゆえ|みをつくしてや、こいわたるべき|みをつくしてやこひわたるべき|皇嘉門院別当
+玉のをよ たえなばたえね ながらへば|忍ぶることの 弱りもぞする|たまのおよ、たえなばたえね、ながらえば|しのぶることの、よわりもぞする|しのぶることのよわりもぞする|式子内親王
+見せばやな 雄島のあまの 袖だにも|濡れにぞ濡れし 色は変はらず|みせばやな、おじまのあまの、そでだにも|ぬれにぞぬれし、いろわかわらず|ぬれにぞぬれしいろはかはらず|殷富門院大輔
+きりぎりす 鳴くや霜夜の さむしろに|衣かたしき ひとりかも寝む|きりぎりす、なくやしもよの、さむしろに|ころもかたしき、ひとりかもねん|ころもかたしきひとりかもねむ|後京極摂政前太政大臣
+わが袖は 潮干に見えぬ 沖の石の|人こそ知らね 乾くまもなし|わがそでわ、しおひにみえぬ、おきのいしの|ひとこそしらね、かわくまもなし|ひとこそしらねかわくまもなし|二条院讃岐
+世の中は つねにもがもな 渚こぐ|あまの小舟の 綱手かなしも|よのなかわ、つねにもがもな、なぎさこぐ|あまのおぶねの、つなでかなしも|あまのをぶねのつなでかなしも|鎌倉右大臣
+み吉野の 山の秋風 さ夜ふけて|ふるさと寒く 衣うつなり|みよしのの、やまのあきかぜ、さよふけて|ふるさとさむく、ころもうつなり|ふるさとさむくころもうつなり|参議雅経
+おほけなく うき世の民に おほふかな|わが立つ杣に すみぞめの袖|おおけなく、うきよのたみに、おおうかな|わがたつそまに、すみぞめのそで|わがたつそまにすみぞめのそで|前大僧正慈円
+花さそふ 嵐の庭の 雪ならで|ふりゆくものは わが身なりけり|はなさそう、あらしのにわの、ゆきならで|ふりゆくものわ、わがみなりけり|ふりゆくものはわがみなりけり|入道前太政大臣
+こぬ人を まつほの浦の 夕なぎに|焼くやもしほの 身もこがれつつ|こぬひとを、まつほのうらの、ゆうなぎに|やくやもしおの、みもこがれつつ|やくやもしほのみもこがれつつ|権中納言定家
+風そよぐ ならの小川の 夕暮れは|みそぎぞ夏の しるしなりける|かぜそよぐ、ならのおがわの、ゆうぐれわ|みそぎぞなつの、しるしなりける|みそぎぞなつのしるしなりける|従二位家隆
+人もをし 人も恨めし あぢきなく|世を思ふゆゑに 物思ふ身は|ひともおし、ひともうらめし、あじきなく|よをおもうゆえに、ものおもうみわ|よをおもふゆゑにものおもふみは|後鳥羽院
+百敷や ふるき軒端の しのぶにも|なほあまりある 昔なりけり|ももしきや、ふるきのきばの、しのぶにも|なおあまりある、むかしなりけり|なほあまりあるむかしなりけり|順徳院`.split('\n').map((l, i) => {
+  const [ku, kl, yu, yl, k, a] = l.split('|');
+  return { n: i + 1, t: ku + ' ' + kl, ku, kl, yu, yl, k, a };
+});
 
 /* ===== 保存 ===== */
 function fixCards(list){
@@ -510,12 +645,36 @@ function speak(text, onEnd){
   u.onerror = () => onEnd && onEnd();
   speechSynthesis.speak(u);
 }
-// かるたの作法にならい、同じ札を2回読む
-function readCard(text){
+// かるたの作法にならい、同じ札を2回読む。百人一首は 上の句→下の句→（もう一度）下の句。
+// 読んでいる途中で次の札へ進んだとき、前の札の続きが割りこまないよう、番号で見分ける。
+let readId = 0;
+function stopRead(){ readId++; if ('speechSynthesis' in window) speechSynthesis.cancel(); $('fuda').classList.remove('speaking'); }
+function readCard(c){
+  const id = ++readId;
   $('fuda').classList.add('speaking');
-  const done = () => $('fuda').classList.remove('speaking');
-  if (state.twice) speak(text, () => setTimeout(() => speak(text, done), 350));
-  else speak(text, done);
+  const steps = c.yu
+    ? [[c.yu, 0], [c.yl, 900]].concat(state.twice ? [[c.yl, 1200]] : [])
+    : [[c.t, 0]].concat(state.twice ? [[c.t, 350]] : []);
+  const step = (i) => {
+    if (id !== readId) return;
+    if (i >= steps.length) { $('fuda').classList.remove('speaking'); return; }
+    if (c.yu && i === 1) showLower();
+    speak(steps[i][0], () => { if (id === readId) setTimeout(() => step(i + 1), i + 1 < steps.length ? steps[i + 1][1] : 0); });
+  };
+  step(0);
+}
+// 下の句は、読み始めるまで画面にも出さない
+let lowerShown = false;
+function showLower(){ lowerShown = true; const e = document.querySelector('#fuda .uta-s'); if (e) e.classList.remove('wait'); }
+function utaLine(cls, text){
+  const p = document.createElement('span'); p.className = 'uta-l ' + cls;
+  text.split(' ').forEach(w => { const i = document.createElement('i'); i.textContent = w; p.appendChild(i); });
+  return p;
+}
+function drawUta(f, c){
+  f.textContent = '';
+  const a = document.createElement('span'); a.className = 'uta-a'; a.textContent = c.a + '（' + c.n + '番）';
+  f.append(utaLine('uta-k', c.ku), utaLine('uta-s' + (lowerShown ? '' : ' wait'), c.kl), a);
 }
 
 /* ===== 山札 ===== */
@@ -536,9 +695,9 @@ function next(){
     return;
   }
   current = deck.pop();
-  revealed = false;
+  revealed = false; lowerShown = false;
   renderPlay();
-  readCard(cs[current].t);
+  readCard(cs[current]);
 }
 
 /* ===== 画面 ===== */
@@ -552,15 +711,20 @@ function renderPlay(msg){
     ? '全' + total + '枚　残り' + left + '枚'
     : 'まず札を登録してください';
   const f = $('fuda');
-  f.textContent = current >= 0 ? cs[current].t : '－';
+  const uta = isUta(active());
+  f.classList.toggle('is-uta', uta && current >= 0);
+  if (uta && current >= 0) drawUta(f, cs[current]);
+  else f.textContent = current >= 0 ? cs[current].t : '－';
   f.classList.toggle('masked', state.mask && current >= 0);
 
   // 取り札は伏せておく。取ったあとの答え合わせに使うもの。
   const kc = $('kchar'), kb = $('btnShowK');
   const k = current >= 0 ? (cs[current].k || '') : '';
   const kt = $('kcharT');
-  kt.textContent = k || '－';
-  kt.className = k.length > 1 ? 'k' + Math.min(k.length, 3) : '';   // 2〜3字の取り札は字を小さく
+  // 百人一首の取り札は、本物と同じく5字ずつの縦書き
+  kc.classList.toggle('is-uta-tori', uta);
+  kt.textContent = uta ? k.replace(k.length > 15 ? /(.{6})(?=.)/g : /(.{5})(?=.)/g, '$1\n') : k || '－';
+  kt.className = uta ? (k.length > 15 ? 'k-long' : '') : k.length > 1 ? 'k' + Math.min(k.length, 3) : '';   // 2〜3字の取り札は字を小さく
   const canShow = current >= 0 && !!k;
   kc.classList.toggle('hidden', canShow && !revealed);
   kc.classList.toggle('k-karuta-ura', canShow && !revealed);   // 伏せた札（朱の裏面）
@@ -580,7 +744,7 @@ function renderPlay(msg){
   $('secPlay').classList.toggle('is-empty', !total);
 }
 function setLabel(s){
-  const n = s.cards.length;
+  const n = cardsOf(s).length;
   return (s.name || '名前のないかるた') + '（' + (n ? n + '枚' : '空') + '）';
 }
 function renderSets(){
@@ -597,10 +761,21 @@ function renderSets(){
   if ($('setName') !== document.activeElement) $('setName').value = a ? a.name : '';
 }
 function renderList(){
-  const cs = cards();
-  $('num').textContent = cs.length ? '（' + cs.length + '枚）' : '';
+  const cs = cards(), uta = isUta(active());
+  $('num').textContent = cs.length ? '（' + cs.length + (uta ? '首）' : '枚）') : '';
   const el = $('list');
   el.innerHTML = '';
+  document.body.classList.toggle('is-hyaku', uta);
+  if (uta) {
+    cs.forEach(c => {
+      const r = document.createElement('div'); r.className = 'uta-row';
+      const n = document.createElement('span'); n.textContent = c.n;
+      const p = document.createElement('p'); p.append(c.ku, document.createElement('br'), c.kl, document.createElement('br'));
+      const a = document.createElement('small'); a.textContent = c.a; p.appendChild(a);
+      r.append(n, p); el.appendChild(r);
+    });
+    return;
+  }
   if (!cs.length) {
     el.innerHTML = '<div class="empty k-empty"><img class="k-empty-img" src="/img/shiba-karuta.webp?v=20261225" width="200" height="195" alt="柴犬の忍者" loading="lazy" decoding="async"><div class="k-empty-body"><p class="k-empty-t">まだ札がありません</p><p class="k-empty-d">上の「札を足す」から足してください。</p></div></div>';
     return;
@@ -633,8 +808,8 @@ function renderAll(msg){ renderSets(); renderList(); renderPlay(msg); $('copyNot
 /* ===== 操作：遊ぶ ===== */
 $('btnShowK').onclick = () => { revealed = !revealed; renderPlay(); };
 $('btnNext').onclick = next;
-$('btnAgain').onclick = () => { const cs = cards(); if (current >= 0 && cs[current]) readCard(cs[current].t); };
-$('btnReset').onclick = () => { speechSynthesis.cancel(); shuffleDeck(); renderPlay('山札を混ぜ直しました。'); };
+$('btnAgain').onclick = () => { const cs = cards(); if (current >= 0 && cs[current]) readCard(cs[current]); };
+$('btnReset').onclick = () => { stopRead(); shuffleDeck(); renderPlay('山札を混ぜ直しました。'); };
 
 /* 2026-11-05 見本の札（このサイトのオリジナル・お正月と冬の言葉）。初めて開いて札が0枚でも、すぐ読み上げを試せる。
    2026-11-27 お正月向けに20枚へ（すべてこのサイトで作った文。干支は2027年の未年。頭の字は20枚とも別）
@@ -671,9 +846,27 @@ $('btnSample').onclick = () => {
   if (typeof gtag === 'function') gtag('event', 'karuta_sample');
 };
 
+/* 百人一首を出す。もう出ていれば、その組に切り替えるだけ（いまの札は消さない）。
+   札を並べる時間がいるので、押してすぐには読み始めない */
+function openUta(){
+  stopRead();
+  let s = state.sets.find(isUta);
+  if (!s) {
+    const a = active();
+    if (a && !a.cards.length && !a.name) { a.kind = 'hyakunin'; a.name = '百人一首'; s = a; }
+    else { s = { id: newId(), name: '百人一首', cards: [], kind: 'hyakunin' }; state.sets.push(s); }
+  }
+  state.activeId = s.id;
+  save(); shuffleDeck(); renderAll('取り札を並べたら「読み上げる」を押してください。');
+  $('secPlay').scrollIntoView({ block: 'start' });
+  if (typeof gtag === 'function') gtag('event', 'karuta_hyakunin');
+}
+$('btnUta').onclick = openUta;
+$('btnUta2').onclick = openUta;
+
 /* ===== 操作：かるたの切り替え ===== */
 $('setSel').onchange = (e) => {
-  state.activeId = e.target.value; save(); speechSynthesis.cancel(); shuffleDeck(); renderAll();
+  state.activeId = e.target.value; save(); stopRead(); shuffleDeck(); renderAll();
 };
 $('setName').oninput = () => { const a = active(); if (a) { a.name = $('setName').value; saveSoon(); } };
 $('setName').onchange = () => renderSets();
@@ -695,7 +888,7 @@ $('btnDelSet').onclick = () => {
   state.sets = state.sets.filter(s => s.id !== a.id);
   if (!state.sets.length) state.sets = [blankSet('')];   // 空になっても1組は残す
   state.activeId = state.sets[0].id;
-  save(); shuffleDeck(); renderAll('消しました。');
+  stopRead(); save(); shuffleDeck(); renderAll('消しました。');
 };
 
 /* ===== 操作：札を足す・直す ===== */
@@ -775,8 +968,8 @@ $('btnBulkReplace').onclick = () => {
 $('voice').onchange = (e) => { state.voice = e.target.value; save(); tryVoice(); };
 function tryVoice(){
   const cs = cards();
-  const sample = (cs[0] && cs[0].t) || 'いぬもあるけば ぼうにあたる';
-  speechSynthesis.cancel();
+  const sample = (cs[0] && (cs[0].yu || cs[0].t)) || 'いぬもあるけば ぼうにあたる';
+  stopRead();
   speak(sample);
 }
 $('btnTry').onclick = tryVoice;
